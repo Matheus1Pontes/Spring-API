@@ -1,10 +1,13 @@
+# Production profile: reads PostgreSQL connection details from environment variables
 spring:
   datasource:
     url: jdbc:postgresql://${PGHOST}/${PGDATABASE}
     username: ${PGUSER}
     password: ${PGPASSWORD}
   jpa:
+    # Disables Open EntityManager in View so database access stays within service calls
     open-in-view: false
     hibernate:
       dialect: org.hibernate.dialect.PostgreSQLDialect
+      # Creates and drops the schema at startup/shutdown, this can erase production data
       ddl-auto: create-drop

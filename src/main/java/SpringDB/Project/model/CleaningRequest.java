@@ -16,20 +16,25 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tab_cleaningRequest")
+// JPA entity describing a customer's requested cleaning service
 public class CleaningRequest {
+    // Database-generated primary key
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_cleaningRequest")
     private Integer id;
 
+    // Customer who submitted the request
     @ManyToOne
     @JoinColumn(name = "id_user", nullable = false)
     private AppUser customer;
-    
+
+    // Address where the cleaning service should take place
     @ManyToOne
     @JoinColumn(name = "id_address", nullable = false)
     private Address address;
 
+    // Requested repeat schedule, stored by enum name
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Frequency frequency;
@@ -46,6 +51,7 @@ public class CleaningRequest {
     @Column(nullable = false)
     private LocalDate preferredDate;
 
+    // Initial workflow status for newly created requests
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private RequestStatus status = RequestStatus.PENDING;
@@ -121,4 +127,5 @@ public class CleaningRequest {
     public void setStatus(RequestStatus status) {
         this.status = status;
     }
+
 }

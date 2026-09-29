@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/cleaning-requests")
+// Exposes HTTP endpoints for creating and managing cleaning requests
 public class CleaningRequestController {
 
      private final CleaningRequestService requestService;
@@ -26,12 +27,14 @@ public class CleaningRequestController {
         this.requestService = requestService;
     }
 
+    // Lists cleaning requests made by one customer
     @GetMapping("/customer/{customerId}")
     public ResponseEntity<List<CleaningRequest>> findByCustomerId(@PathVariable("customerId") Integer customerId) {
         List<CleaningRequest> requests = requestService.getCleaningRequestByUser(customerId);
         return ResponseEntity.ok(requests);
     }
 
+    // Creates a request for a customer at one of that customer's addresses
     @PostMapping("/customer/{customerId}/address/{addressId}")
     public ResponseEntity<CleaningRequest> create(@PathVariable("customerId") Integer customerId, @PathVariable("addressId") Integer addressId, @RequestBody CleaningRequest request) {
         CleaningRequest createdRequest = requestService.createCleaningRequest(customerId, addressId, request);
@@ -39,18 +42,21 @@ public class CleaningRequestController {
         return ResponseEntity.created(location).body(createdRequest);
     }
 
+    // Lists all cleaning requests (intended for administrative use)
     @GetMapping
     public ResponseEntity<List<CleaningRequest>> findAll() {
         List<CleaningRequest> requests = requestService.getAllCleaningRequests();
         return ResponseEntity.ok(requests);
     }
 
+    // Changes a request to the status supplied in the URL
     @PatchMapping("/{requestId}/status/{status}")
     public ResponseEntity<CleaningRequest> updateStatus(@PathVariable("requestId") Integer requestId, @PathVariable("status") RequestStatus status) {
         CleaningRequest request = requestService.updateRequestStatus(requestId, status);
         return ResponseEntity.ok(request);
     }
 
+    // Marks the request as cancelled
     @PatchMapping("/{requestId}/cancel")
     public ResponseEntity<CleaningRequest> cancel(@PathVariable("requestId") Integer requestId) {
         CleaningRequest request = requestService.cancelCleaningRequest(requestId);

@@ -1,13 +1,13 @@
 package SpringDB.Project.Service;
 
 import java.util.NoSuchElementException;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import SpringDB.Project.Repository.AppUserRepository;
 import SpringDB.Project.model.AppUser;
 
 @Service
+// Contains application rules for creating, finding, and updating users
 public class AppUserService {
     @Autowired
     private AppUserRepository repository;
@@ -16,6 +16,7 @@ public class AppUserService {
         this.repository = repository;
     }
 
+    // Prevents duplicate usernames or email addresses before saving a user
     public AppUser createAppUser(AppUser user) {
         if (repository.findByUsername(user.getUsername()).isPresent()
             || 
@@ -26,14 +27,17 @@ public class AppUserService {
         return repository.save(user);
     }
 
+    // Finds a user by database ID or throws when there is no match
     public AppUser getUserById(Integer id) {
         return repository.findById(id).orElseThrow(NoSuchElementException::new);
     }
 
+    // Finds a user by username or throws when there is no match
     public AppUser getUserByUsername(String username) {
         return repository.findByUsername(username).orElseThrow(NoSuchElementException::new);
     }
 
+    // Saves changes to an existing user while preserving the requested ID
     public AppUser updateAppUser(Integer id, AppUser updatedUser) {
         if (repository.existsById(id)) {
             updatedUser.setId(id);

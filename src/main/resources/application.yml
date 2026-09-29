@@ -1,3 +1,4 @@
+# Example local H2 settings, currently commented out and inactive.
 #spring:
   #datasource:
     #url: jdbc:h2:mem:wb2026

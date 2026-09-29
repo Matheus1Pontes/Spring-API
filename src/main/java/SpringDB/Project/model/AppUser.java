@@ -18,15 +18,19 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tab_user")
+// JPA entity representing an application user and their related records
 public class AppUser {
+    // Database-generated primary key
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_user")
     private Integer id;
 
+    // Unique sign-in name for this account
     @Column(length = 25, nullable = false, unique = true)
     private String username;
 
+    // Password value stored in the password_hash database column
     @Column(name = "password_hash", length = 100, nullable = false)
     private String password;
 
@@ -42,19 +46,24 @@ public class AppUser {
     @Column(length = 20, nullable = false)
     private String phoneNumber;
 
+    // User's assigned application role, stored by enum name
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
 
+    // Indicates whether the customer has a pet at the service location
     @Column(nullable = false)
     private boolean hasPet;
 
+    // Timestamp filled automatically when this entity is first saved
     @Column(nullable = false, updatable = false)
     LocalDateTime createdAt;
 
+    // Addresses are persisted and removed along with their owning customer
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
     List<Address> addresses = new ArrayList<>();
 
+    // Cleaning requests are persisted and removed along with their customer
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
     List<CleaningRequest> request = new ArrayList<>();
 
@@ -134,6 +143,7 @@ public class AppUser {
         return createdAt;
     }
 
+    // Supplies the creation timestamp before the entity is first inserted
     @PrePersist
     protected void setCreatedAt() {
         createdAt = LocalDateTime.now();
@@ -154,4 +164,5 @@ public class AppUser {
     public void setCleaningRequest(List<CleaningRequest> request) {
         this.request = request;
     }
+
 }
