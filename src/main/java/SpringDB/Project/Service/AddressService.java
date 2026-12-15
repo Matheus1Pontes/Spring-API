@@ -18,7 +18,7 @@ public class AddressService {
     private AppUserRepository userRepository;
 
     public AddressService(AddressRepository addressRepository, AppUserRepository userRepository) {
-        this.addressRepository =addressRepository;
+        this.addressRepository = addressRepository;
         this.userRepository = userRepository;
     }
 

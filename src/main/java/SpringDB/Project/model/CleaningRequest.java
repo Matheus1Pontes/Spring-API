@@ -13,9 +13,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.Builder;
 
 @Entity
 @Table(name = "tab_cleaningRequest")
+@Builder
 // JPA entity describing a customer's requested cleaning service
 public class CleaningRequest {
     // Database-generated primary key

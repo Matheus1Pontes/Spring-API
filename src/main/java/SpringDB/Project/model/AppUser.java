@@ -15,9 +15,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import lombok.Builder;
 
 @Entity
 @Table(name = "tab_user")
+@Builder
 // JPA entity representing an application user and their related records
 public class AppUser {
     // Database-generated primary key
@@ -60,10 +62,12 @@ public class AppUser {
     LocalDateTime createdAt;
 
     // Addresses are persisted and removed along with their owning customer
+    @Builder.Default
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
     List<Address> addresses = new ArrayList<>();
 
     // Cleaning requests are persisted and removed along with their customer
+    @Builder.Default
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
     List<CleaningRequest> request = new ArrayList<>();
 
