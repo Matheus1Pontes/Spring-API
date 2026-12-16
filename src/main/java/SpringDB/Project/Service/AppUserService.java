@@ -29,12 +29,12 @@ public class AppUserService {
 
     // Finds a user by database ID or throws when there is no match
     public AppUser getUserById(Integer id) {
-        return repository.findById(id).orElseThrow(NoSuchElementException::new);
+        return repository.findById(id).orElseThrow(() -> new NoSuchElementException("User not found!"));
     }
 
     // Finds a user by username or throws when there is no match
     public AppUser getUserByUsername(String username) {
-        return repository.findByUsername(username).orElseThrow(NoSuchElementException::new);
+        return repository.findByUsername(username).orElseThrow(() -> new NoSuchElementException("User not found!"));
     }
 
     // Saves changes to an existing user while preserving the requested ID

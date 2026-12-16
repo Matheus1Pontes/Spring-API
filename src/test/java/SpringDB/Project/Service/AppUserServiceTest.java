@@ -15,7 +15,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -54,7 +57,7 @@ public class AppUserServiceTest {
     // Creating App User
 
     @Test
-    @DisplayName("ShouldCreateAppUserSuccessfully")
+    @DisplayName("ShouldCreateAppUser")
     void createAppUserTest() {
         // Given
         when(repository.save(user)).thenReturn(user);
@@ -68,10 +71,10 @@ public class AppUserServiceTest {
     @DisplayName("ShouldThrowCreateAppUser")
     void createAppUserExceptionTest() {
         // Given
-
-        // When
-
-        // Then
+        when(repository.findByUsername(user.getUsername())).thenReturn(Optional.of(user));
+        // When and Then
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> service.createAppUser(user));
+        assertEquals("Username or email already exists!", ex.getMessage());
     }
 
     // -------------------------------------
@@ -79,23 +82,24 @@ public class AppUserServiceTest {
     // Getting User by ID
 
     @Test
-    @DisplayName("ShouldGetUserByIdSuccessfully")
+    @DisplayName("ShouldGetUserById")
     void getUserByIdTest() {
         // Given
-
+        when(repository.findById(user.getId())).thenReturn(Optional.of(user));
         // When
-
+        AppUser result = service.getUserById(user.getId());
         // Then
+        assertSame(user, result);
     }
 
     @Test
     @DisplayName("ShouldThrowGetUserById")
     void getUserByIdExceptionTest() {
         // Given
-
-        // When
-
-        // Then
+        when(repository.findById(user.getId())).thenReturn(Optional.empty());
+        // When and Then
+        NoSuchElementException ex = assertThrows(NoSuchElementException.class, () -> service.getUserById(user.getId()));
+        assertEquals("User not found!", ex.getMessage());
     }
 
     // -------------------------------------
@@ -103,23 +107,24 @@ public class AppUserServiceTest {
     // Getting User by Username
 
     @Test
-    @DisplayName("ShouldGetUserByUsernameSuccessfully")
+    @DisplayName("ShouldGetUserByUsername")
     void getUserByUsernameTest() {
         // Given
-
+        when(repository.findByUsername(user.getUsername())).thenReturn(Optional.of(user));
         // When
-
+        AppUser result = service.getUserByUsername(user.getUsername());
         // Then
+        assertSame(user, result);
     }
 
     @Test
     @DisplayName("ShouldThrowGetUserByUsername")
     void getUserByUsernameExceptionTest() {
         // Given
-
-        // When
-
-        // Then
+        when(repository.findByUsername(user.getUsername())).thenReturn(Optional.empty());
+        // When and Then
+        NoSuchElementException ex = assertThrows(NoSuchElementException.class, () -> service.getUserByUsername(user.getUsername()));
+        assertEquals("User not found!", ex.getMessage());
     }
 
     // -------------------------------------
@@ -127,23 +132,28 @@ public class AppUserServiceTest {
     // Updating App User
 
     @Test
-    @DisplayName("ShouldUpdateAppUserSuccessfully")
+    @DisplayName("ShouldUpdateAppUser")
     void updateAppUserTest() {
         // Given
-
+        when(repository.existsById(2)).thenReturn(true);
+        when(repository.save(user)).thenReturn(user);
         // When
-
+        AppUser result = service.updateAppUser(2, user);
         // Then
+        assertSame(user, result);
+        assertEquals(2, result.getId());
+        verify(repository).save(user);
     }
 
     @Test
     @DisplayName("ShouldThrowUpdateAppUser")
     void updateAppUserExceptionTest() {
         // Given
-
+        when(repository.existsById(2)).thenReturn(false);
         // When
-
+        NoSuchElementException ex = assertThrows(NoSuchElementException.class, () -> service.updateAppUser(2, user));
         // Then
+        assertEquals("User does not exist!", ex.getMessage());
     }
 
     // -------------------------------------

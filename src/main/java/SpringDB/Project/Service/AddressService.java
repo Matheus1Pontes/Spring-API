@@ -42,7 +42,7 @@ public class AddressService {
             updatedAddress.setId(addressId);
             return addressRepository.save(updatedAddress);
         } else {
-            throw new NoSuchElementException("This address does not exist in our database!");
+            throw new NoSuchElementException("This address does not exist!");
         }
     }
 
@@ -51,7 +51,7 @@ public class AddressService {
         if (addressRepository.existsById(addressId)) {
             addressRepository.deleteById(addressId);
         } else {
-            throw new NoSuchElementException("This address does not exist in our database!");
+            throw new NoSuchElementException("This address does not exist!");
         }
     }
 

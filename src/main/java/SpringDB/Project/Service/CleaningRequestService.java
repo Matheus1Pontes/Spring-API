@@ -57,7 +57,7 @@ public class CleaningRequestService {
 
     // Changes and saves the status of an existing request
     public CleaningRequest updateRequestStatus(Integer requestId, RequestStatus status) {
-        CleaningRequest request = requestRepository.findById(requestId).orElseThrow(() -> new NoSuchElementException("This request does not exist in our database!"));
+        CleaningRequest request = requestRepository.findById(requestId).orElseThrow(() -> new NoSuchElementException("This request does not exist!"));
 
         request.setStatus(status);
 
