@@ -15,10 +15,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "tab_user")
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder
 // JPA entity representing an application user and their related records
 public class AppUser {

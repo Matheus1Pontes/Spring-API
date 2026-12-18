@@ -56,7 +56,7 @@ public class CleaningRequestController {
         return ResponseEntity.ok(request);
     }
 
-    // Marks the request as cancelled
+    // Marks the request as canceled
     @PatchMapping("/{requestId}/cancel")
     public ResponseEntity<CleaningRequest> cancel(@PathVariable("requestId") Integer requestId) {
         CleaningRequest request = requestService.cancelCleaningRequest(requestId);
